@@ -1,5 +1,25 @@
 {
+  "name": "chanel-test-automation",
+  "version": "1.0.0",
+  "description": "Automated test suite for Chanel booking system",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:smoke": "playwright test tests/smoke.spec.js",
+    "test:signin": "playwright test tests/signIn.spec.js",
+    "test:homepage": "playwright test tests/homepage.spec.js",
+    "test:booking": "playwright test tests/booking.spec.js",
+    "test:schedule": "playwright test tests/schedule.spec.js",
+    "test:validate": "playwright test tests/validateBooking.spec.js",
+    "test:profile": "playwright test tests/profile.spec.js",
+    "report": "playwright show-report",
+    "install-browsers": "playwright install"
+  },
   "devDependencies": {
     "@playwright/test": "^1.54.1"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
