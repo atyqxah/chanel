@@ -14,7 +14,7 @@ export const BOOKING_USERS = {
 };
 
 export const TEST_PASSWORDS = {
-  DEFAULT: 'password123' // Assuming a default password - may need to be updated
+  DEFAULT: '123123'
 };
 
 export const URLS = {

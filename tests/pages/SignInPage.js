@@ -2,16 +2,16 @@
 export class SignInPage {
   constructor(page) {
     this.page = page;
-    this.phoneNumberInput = page.locator('input[type="tel"], input[placeholder*="phone"], input[name*="phone"]');
-    this.passwordInput = page.locator('input[type="password"], input[name*="password"]');
-    this.viewPasswordButton = page.locator('button[aria-label*="password"], button:has-text("👁"), button[data-testid*="password-toggle"]');
+    this.phoneNumberInput = page.locator('input[type="tel"], input[placeholder*="phone"], input[name*="phone"], spinbutton');
+    this.passwordInput = page.locator('input[type="password"], input[name*="password"], textbox:has-text("Password")');
+    this.viewPasswordButton = page.locator('button[aria-label*="password"], button:has-text("👁"), button[data-testid*="password-toggle"], img[alt*="password"], img[title*="password"]');
     this.signInButton = page.locator('button:has-text("SIGN IN"), button[type="submit"]');
-    this.countryCode = page.locator('.country-code, [class*="country"], [data-testid*="country"]');
-    this.errorMessage = page.locator('.error, .alert-danger, [class*="error"], [data-testid*="error"]');
-    this.successPopup = page.locator('.success, .alert-success, [class*="success"]');
-    this.unsuccessfulPopup = page.locator('.unsuccessful, .error-popup, [class*="unsuccessful"]');
-    this.closeButton = page.locator('button:has-text("CLOSE")');
-    this.doneButton = page.locator('button:has-text("DONE")');
+    this.countryCode = page.locator('text=+60(MY), text=+60, input:has-value("+60(MY)"), *:has-text("+60")');
+    this.errorMessage = page.locator('text=Invalid phone number format, text=Invalid, p:has-text("Invalid"), .error, .alert-danger, [class*="error"], [data-testid*="error"]');
+    this.successPopup = page.locator('.success, .alert-success, [class*="success"], h3:has-text("Success!")');
+    this.unsuccessfulPopup = page.locator('h3:has-text("Unsuccessful"), heading:has-text("Unsuccessful"), .unsuccessful, .error-popup, [class*="unsuccessful"]');
+    this.closeButton = page.locator('button:has-text("Close"), button:has-text("CLOSE")');
+    this.doneButton = page.locator('button:has-text("Done"), button:has-text("DONE")');
   }
 
   async goto() {

@@ -2,13 +2,13 @@
 export class BookingPage {
   constructor(page) {
     this.page = page;
-    this.backButton = page.locator('button[aria-label*="back"], .back-arrow, [data-testid="back"]');
-    this.phoneNumberInput = page.locator('input[type="tel"], input[placeholder*="phone"], input[name*="phone"]');
-    this.countryCode = page.locator('.country-code, [class*="country"], [data-testid*="country"]');
+    this.backButton = page.locator('button:has-text("BACK")');
+    this.phoneNumberInput = page.locator('spinbutton, input[type="tel"], input[placeholder*="phone"], input[name*="phone"]');
+    this.countryCode = page.locator('textbox:has-text("+60(MY)"), input[disabled], .country-code, [class*="country"], [data-testid*="country"]');
     this.confirmButton = page.locator('button:has-text("CONFIRM")');
-    this.errorMessage = page.locator('.error, .alert-danger, [class*="error"]');
-    this.unsuccessfulPopup = page.locator('.unsuccessful, .error-popup, [class*="unsuccessful"]');
-    this.closeButton = page.locator('button:has-text("CLOSE")');
+    this.errorMessage = page.locator('text=Invalid, .error, .alert-danger, [class*="error"]');
+    this.unsuccessfulPopup = page.locator('h3:has-text("Unsuccessful"), .unsuccessful, .error-popup, [class*="unsuccessful"]');
+    this.closeButton = page.locator('button:has-text("Close"), button:has-text("CLOSE")');
   }
 
   async clickBack() {

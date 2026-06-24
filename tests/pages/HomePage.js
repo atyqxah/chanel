@@ -2,15 +2,16 @@
 export class HomePage {
   constructor(page) {
     this.page = page;
-    this.manageBookingButton = page.locator('button:has-text("MANAGE BOOKING"), a:has-text("MANAGE BOOKING")');
-    this.viewScheduleButton = page.locator('button:has-text("VIEW SCHEDULE"), a:has-text("VIEW SCHEDULE")');
-    this.homeNavButton = page.locator('nav a:has-text("HOME"), button:has-text("HOME")');
-    this.scheduleNavButton = page.locator('nav a:has-text("SCHEDULE"), button:has-text("SCHEDULE")');
-    this.bookingNavButton = page.locator('nav a:has-text("BOOKING"), button:has-text("BOOKING")');
-    this.checkInNavButton = page.locator('nav a:has-text("CHECK-IN"), button:has-text("CHECK-IN")');
-    this.adminNavButton = page.locator('nav a:has-text("ADMIN"), button:has-text("ADMIN")');
-    this.profileIcon = page.locator('.profile-icon, [data-testid="profile"], button[aria-label*="profile"]');
-    this.username = page.locator('.username, .user-name, [data-testid="username"]');
+    // Update locators to match actual navigation structure
+    this.manageBookingButton = page.locator('a:has-text("MANAGE BOOKING")').first();
+    this.viewScheduleButton = page.locator('a:has-text("VIEW SCHEDULE")').first();
+    this.homeNavButton = page.locator('a:has-text("HOME")').first();
+    this.scheduleNavButton = page.locator('a:has-text("SCHEDULE")').first();
+    this.bookingNavButton = page.locator('a:has-text("BOOKING")').first();
+    this.checkInNavButton = page.locator('a:has-text("CHECK-IN")').first();
+    this.adminNavButton = page.locator('a:has-text("ADMIN")').first();
+    this.profileIcon = page.locator('a:has-text("Profile"), img[alt="Profile"]').first();
+    this.username = page.locator('text=Account:, h2:has-text("ADMIN"), .username, .user-name, [data-testid="username"]');
   }
 
   async clickManageBooking() {
